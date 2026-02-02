@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoKa Clips Logo Generator (Polos)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Rajdhani:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        /* Reset dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* --- AREA LOGO UTAMA --- */
+        #capture-area {
+            width: 500px;
+            height: 500px; /* Rasio 1:1 untuk Profil TikTok */
+            /* BACKGROUND DIUBAH JADI HITAM POLOS PEKAT */
+            background-color: #000000; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            /* overflow: hidden; dihapus biar glownya gak kepotong */
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #222;
+        }
+
+        /* EFEK GRID SUDAH DIHAPUS DARI SINI */
+
+        /* Container Teks */
+        .brand-wrapper {
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            /* Tambah padding biar aman */
+            padding: 20px;
+        }
+
+        /* TYPOGRAPHY "DoKa" */
+        .main-text {
+            font-family: 'Orbitron', sans-serif; /* Font Cyber */
+            font-size: 110px;
+            font-weight: 900;
+            letter-spacing: -5px;
+            line-height: 1;
+            text-transform: uppercase;
+            
+            /* TEKNIK GRADASI TEXT (Ungu -> Hijau Neon) */
+            background: linear-gradient(135deg, #b026ff 20%, #00ff00 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            
+            /* Efek Glow Halus yang Ditingkatkan */
+            filter: drop-shadow(0px 0px 25px rgba(0, 255, 0, 0.5)) 
+                    drop-shadow(0px 0px 5px rgba(176, 38, 255, 0.5));
+            
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Ikon Panah (Arrow) */
+        .arrow-icon {
+            position: absolute;
+            top: -10px;
+            right: -25px;
+            width: 60px;
+            height: 60px;
+            fill: #00ff00; /* Neon Green */
+            /* Glow khusus untuk panah */
+            filter: drop-shadow(0 0 15px #00ff00);
+            transform: rotate(0deg);
+        }
+
+        /* Teks "CLIPS" di bawah */
+        .sub-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 24px;
+            letter-spacing: 12px;
+            color: #fff;
+            margin-top: 15px;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-left: 12px;
+            opacity: 0.9;
+            /* Glow tipis untuk sub-text */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Aksen Garis Chart di bawah */
+        .chart-line {
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, #b026ff, #00ff00);
+            margin-top: 20px;
+            border-radius: 2px;
+            /* Glow untuk garis */
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.6);
+        }
+
+        /* --- TOMBOL DOWNLOAD --- */
+        .btn-download {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #b026ff, #00ff00);
+            border: none;
+            color: #000;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.7);
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #aaa;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: #00ff00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>PREVIEW LOGO DoKa CLIPS (POLOS)</h2>
+
+    <div id="capture-area">
+        <div class="brand-wrapper">
+            <div class="main-text">
+                DoKa
+                <svg class="arrow-icon" viewBox="0 0 24 24">
+                    <path d="M5,17.59L15.59,7H9V5H19V15H17V8.41L6.41,19L5,17.59Z" />
+                </svg>
+            </div>
+            <div class="sub-text">CLIPS</div>
+            <div class="chart-line"></div>
+        </div>
+    </div>
+
+    <button class="btn-download" onclick="downloadLogo()">DOWNLOAD LOGO (PNG)</button>
+    <p class="note">
+        Jika hasil download tidak sekeren preview,<br>
+        gunakan <span class="highlight">SCREENSHOT MANUAL</span> di layarmu untuk hasil terbaik.
+    </p>
+
+    <script>
+        function downloadLogo() {
+            const logoElement = document.getElementById("capture-area");
+
+            // Opsi html2canvas ditingkatkan
+            html2canvas(logoElement, {
+                scale: 3, // Resolusi lebih tinggi
+                backgroundColor: "#000000", // Pastikan background hitam terambil
+                useCORS: true, // Membantu memuat font
+                logging: false
+            }).then(canvas => {
+                const link = document.createElement("a");
+                link.download = "DoKa-Clips-Logo-Polos.png";
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+    </script>
+
+</body>
+</html>

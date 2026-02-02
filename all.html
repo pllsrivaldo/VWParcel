@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VW Parcel - All Collections</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root {
+      --primary: #f1c40f;
+      --secondary: #2c3e50;
+      --accent: #3498db;
+      --light: #ecf0f1;
+      --dark: #34495e;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: var(--light);
+      color: var(--dark);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: var(--primary);
+      color: var(--light);
+      padding: 20px;
+      text-align: center;
+    }
+    header nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 10px;
+    }
+    main {
+      padding: 20px;
+    }
+    .text-center {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    h3 {
+      color: var(--secondary);
+    }
+        .products-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+    .products-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    }
+
+    @media (max-width: 768px) {
+    .products-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    }
+
+    @media (max-width: 480px) {
+    .products-container {
+        grid-template-columns: 1fr;
+    }
+    }
+
+    .product-card {
+      background-color: var(--light);
+      border: 1px solid var(--secondary);
+      padding: 10px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+    .product-image-container {
+      position: relative;
+      margin-bottom: 10px;
+    }
+      .product-image-container img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    }
+    .whatsapp-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+    }
+    .whatsapp-icon img {
+      width: 40px;
+      height: 40px;
+    }
+    footer {
+      background-color: var(--secondary);
+      color: var(--light);
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    footer .highlight-footer {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VW Parcel - All Collections</h1>
+  <nav>
+    <a href="product.html">Home</a>
+  </nav>
+</header>
+
+<main>
+  <div class="text-center">
+    <h2>All Special Parcels</h2>
+    <p>Celebrate every special moment with VW Parcel's best collections!</p>
+  </div>
+
+  <div class="products-container">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/eid1.jpg" alt="Parcel 1">
+        <a href="https://wa.me/6281348999917?text=Hi%20I%20am%20interested%20in%20Parcel%201" target="_blank" class="whatsapp-icon">
+          <img src="images/logowa.jpg" alt="WhatsApp">
+        </a>
+      </div>
+      <h3>Eid Edition</h3>
+    
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/christmast.png" alt="Parcel 2">
+        <a href="https://wa.me/6281348999917?text=Hi%20I%20am%20interested%20in%20Parcel%202" target="_blank" class="whatsapp-icon">
+          <img src="images/logowa.jpg" alt="WhatsApp">
+        </a>
+      </div>
+      <h3>Christmas Edition</h3>
+  
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/cny1.jpg" alt="Parcel 3">
+        <a href="https://wa.me/6281348999917?text=Hi%20I%20am%20interested%20in%20Parcel%203" target="_blank" class="whatsapp-icon">
+          <img src="images/logowa.jpg" alt="WhatsApp">
+        </a>
+      </div>
+      <h3>Chinese New Year Edition</h3>
+     
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-image-container">
+        <img src="images/hny.png" alt="Parcel 4">
+        <a href="https://wa.me/6281348999917?text=Hi%20I%20am%20interested%20in%20Parcel%204" target="_blank" class="whatsapp-icon">
+          <img src="images/logowa.jpg" alt="WhatsApp">
+        </a>
+      </div>
+      <h3>New Year Edition</h3>
+  
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <p>&copy; 2025 <span class="highlight-footer">VW Parcel. All Rights Reserved.</span></p>
+</footer>
+
+</body>
+</html>
